@@ -62,3 +62,38 @@ body.ep-inner main .faq summary{font-size:.975rem;line-height:1.5}
  body.ep-inner main p:not(.eyebrow):not(.notice):not(.footnote):not(.band-note):not(.zone-city):not(.crumb){font-size:1rem;line-height:1.6}
  body.ep-inner main .zone-entry p:not(.zone-city){font-size:.95rem}
 }
+
+
+/* V5.2 — Correctifs mobiles et navigation, sans dépendance. */
+.navdetails[open] .mega-feature{background:#101e2b url('./free-zone.webp?v=52') center/cover no-repeat}
+.ep-arrow{display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:0 0 auto;color:inherit}
+.mega-title .ep-arrow{width:15px;height:15px}
+@media(max-width:720px){
+ .header{z-index:70;background:#fff;isolation:isolate}
+ .theme-b .header{background:#101e2b;color:#fff}
+ .headrow{min-height:72px;flex-wrap:nowrap}
+ .header .nav.open{position:absolute;top:100%;left:0;right:0;width:100%;max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;padding:18px 20px 26px;background:#fff;color:#101e2b;border-top:1px solid #e8e2d9;box-shadow:0 14px 26px #101e2b30;gap:8px;animation:none}
+ .theme-b .header .nav.open{background:#101e2b;color:#fff;border-top-color:#354754}
+ .header .nav.open>a,.header .nav.open .navdetails>summary{display:flex;align-items:center;min-height:44px;width:100%;padding:8px 0}
+ .header .nav.open .navdetails{flex-shrink:0}
+ .header .nav.open .navdetails[open]>.mega-menu{min-width:0;width:100%}
+ .mega-feature{min-height:175px;flex-shrink:0;border-radius:3px}
+ .mega-feature:after{background:linear-gradient(0deg,#101e2bf0 0%,#101e2b35 70%)}
+ .mega-feature>div{padding:17px}
+ .menu-toggle{min-height:44px;flex-shrink:0}
+ html.ep-nav-open,body.ep-nav-open{overflow:hidden;overscroll-behavior:none}
+ body.ep-nav-open::after{content:'';position:fixed;inset:0;background:#0b192685;z-index:65}
+ body.ep-nav-open .wa-float{visibility:hidden}
+ .read-progress{z-index:71}
+ .innerhero .photo-ref,.cards .photo-ref,.theme-a .homecards.v5-service-rail .photo-ref{aspect-ratio:1.45;height:auto;min-height:0}
+ .photo-ref img,.v5-photo-motion .photo-ref img,.service-card:hover .photo-ref img,.homecards .service-card:hover .photo-ref img,.homecards .service-card:focus-within .photo-ref img,.v5-photo-motion .photo-card-link:hover img{transform:none!important;translate:none!important;scale:1!important;object-position:center;object-fit:cover}
+ .photo-ref img[src*='assistance-bancaire-v5']{object-position:left center}
+ .theme-b .homecards.v5-service-rail .service-card:nth-child(n){min-height:0;justify-content:flex-start;background:#182c3a;border:1px solid #314451}
+ .theme-b .homecards.v5-service-rail .photo-card-link{position:relative;inset:auto;flex:none;width:100%}
+ .theme-b .homecards.v5-service-rail .photo-ref{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.45}
+ .theme-b .homecards.v5-service-rail .photo-ref::after{background:linear-gradient(0deg,#182c3a55,transparent 25%)}
+ .theme-b .homecards.v5-service-rail .service-details{flex:1;width:100%;display:flex;flex-direction:column;padding:18px;pointer-events:auto}
+ .theme-b .homecards.v5-service-rail .service-details h3{font-size:1.55rem;margin:0 0 10px}
+ .theme-b .homecards.v5-service-rail .service-details p{font-size:.95rem;margin:0 0 16px}
+ .theme-b .homecards.v5-service-rail .service-details a{align-self:flex-start;margin-top:auto}
+}
