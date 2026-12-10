@@ -97,3 +97,38 @@ body.ep-inner main .faq summary{font-size:.975rem;line-height:1.5}
  .theme-b .homecards.v5-service-rail .service-details p{font-size:.95rem;margin:0 0 16px}
  .theme-b .homecards.v5-service-rail .service-details a{align-self:flex-start;margin-top:auto}
 }
+
+
+/* V5.3 — Mobile service rail: one complete card, natural content height. */
+@media(max-width:720px){
+ .services-showcase .cards.v5-service-rail,.cards.v5-service-rail{
+  padding:0 0 14px!important;
+  scroll-padding-inline:0;
+  align-items:flex-start;
+  overflow-y:hidden;
+ }
+ .cards.v5-service-rail>.service-card:nth-child(n){
+  flex:0 0 100%;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-height:0;
+  scroll-snap-align:start;
+ }
+ .cards.v5-service-rail:not(.homecards)>.service-card{
+  padding:0 0 16px;
+  border-top:0;
+  background:transparent;
+ }
+ .cards.v5-service-rail .photo-card-link{flex:none}
+ .cards.v5-service-rail:not(.homecards) .photo-ref{aspect-ratio:1.55;border-radius:4px}
+ .cards.v5-service-rail .service-card p{flex:0 0 auto;margin:0 0 16px;max-width:100%;overflow-wrap:break-word}
+ .cards.v5-service-rail:not(.homecards) .service-card h3{margin:16px 0 10px}
+ .cards.v5-service-rail .service-card .textlink{margin:0;align-self:flex-start;transform:none}
+ .cards.v5-service-rail:not(.homecards) .service-card .actions{margin:16px 0 0;width:100%}
+ .cards.v5-service-rail:not(.homecards) .service-card .actions .btn{width:100%;min-height:44px}
+ .homecards.v5-service-rail .service-details{flex:0 0 auto}
+ .theme-b .homecards.v5-service-rail .service-details{flex:0 0 auto}
+ .theme-b .homecards.v5-service-rail .service-details a{margin-top:0}
+ .cards.v5-service-rail .service-card .photo-ref img{object-position:center}
+}
