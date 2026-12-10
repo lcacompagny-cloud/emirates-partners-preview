@@ -1,0 +1,6 @@
+/* V6C: continuous motion, isolated from versions A and B. */
+.ep-continuous .ep-track{position:relative;scroll-snap-type:none;scroll-behavior:auto!important;padding-inline:0;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.ep-continuous .ep-tile{scroll-snap-align:none;transition:transform .28s ease,border-color .28s,box-shadow .28s}
+.ep-continuous .ep-dot{min-height:44px}.ep-continuous .ep-pause{min-height:44px}
+@media(max-width:720px){.ep-continuous .ep-stage{padding-inline:0}.ep-continuous .ep-track{padding-block:15px}.ep-continuous .ep-nav-btn{top:auto;bottom:-48px;transform:none;width:36px;height:44px}.ep-continuous .ep-controls{padding-inline:38px;min-height:48px;flex-wrap:wrap;gap:4px}.ep-continuous .ep-dots{gap:2px}.ep-continuous .ep-dot{width:12px}.ep-continuous .ep-dot[aria-current=true]{width:19px}.ep-continuous .ep-dot[aria-current=true]:after{width:16px}}
+@media(prefers-reduced-motion:reduce){.ep-continuous .ep-tile{transition:none!important;transform:none!important}}
