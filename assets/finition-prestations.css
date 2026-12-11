@@ -1,0 +1,21 @@
+/* V6.2 — service detail pages only: editorial spacing and numbered steps. */
+.ep-service-steps{margin:0;padding:0 0 0 2.15rem;list-style-type:decimal-leading-zero;font-size:.975rem;line-height:1.55}
+.ep-service-steps li{padding:10px 0 10px 6px;border-bottom:1px solid #e4d9c6;break-inside:avoid}
+.ep-service-steps li:first-child{padding-top:0}
+.ep-service-steps li:last-child{border-bottom:0;padding-bottom:0}
+.ep-service-steps li::marker{font-family:Georgia,serif;color:#98702d;font-weight:600;font-variant-numeric:tabular-nums}
+.ep-service-steps strong{display:block;font-weight:600;margin-bottom:3px}
+.ep-service-steps span{display:block}
+body.ep-inner main .compare+p{margin-top:24px}
+body.ep-inner main .compare article>p:last-child{margin-bottom:0}
+body.ep-inner main .faq summary{white-space:normal;overflow-wrap:break-word;max-width:100%}
+@media(max-width:720px){
+ body.ep-inner main .editorial-section{padding:38px 0}
+ body.ep-inner main .editorial-section+.editorial-section{padding-top:12px}
+ body.ep-inner main .editorial-section h2{margin-bottom:16px}
+ body.ep-inner main .editorial-section .editorial>div>p:last-child{margin-bottom:0}
+ body.ep-inner main .compare article{padding:24px}
+ body.ep-inner main .compare+p{margin-top:22px}
+ body.ep-inner main .faq summary{padding-inline-end:4px}
+ .ep-service-steps{font-size:1rem}
+}
