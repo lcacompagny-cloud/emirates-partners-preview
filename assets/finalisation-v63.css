@@ -2,3 +2,8 @@
 .mega-feature .ep-mega-heading{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.13;margin:0 0 20px;letter-spacing:-.025em;font-size:1.65rem;max-width:14ch}
 body.ep-inner main .service-card .ep-hub-card-title,main .service-card .ep-hub-card-title{font-family:"Playfair Display",Georgia,serif;font-size:1.65rem;line-height:1.13;letter-spacing:-.025em;font-weight:500;margin:18px 0 10px}
 @media(max-width:720px){.mega-feature .ep-mega-heading{font-size:1.35rem;margin-bottom:8px}body.ep-inner main .cards.v5-service-rail:not(.homecards) .service-card .ep-hub-card-title,main .cards.v5-service-rail:not(.homecards) .service-card .ep-hub-card-title{margin:16px 0 10px}main .faq summary{min-height:44px;padding-block:10px;overflow-wrap:break-word;box-sizing:border-box}}
+
+/* Projet A — liens WhatsApp directs, mise en page inchangée */
+.btn.wa-live svg{width:20px;height:20px;flex-shrink:0}
+@media(max-width:720px){.wa-float.wa-live{display:flex;align-items:center;justify-content:center}}
+.footer a[href^="mailto:"]{overflow-wrap:anywhere}
