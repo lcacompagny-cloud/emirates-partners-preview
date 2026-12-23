@@ -8,6 +8,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FILES = (
+    'ep-fonts.css', 'inter-OFL.txt', 'playfair-display-OFL.txt',
+    'inter-400-normal.woff', 'inter-700-normal.woff', 'inter-400-italic.woff', 'inter-700-italic.woff',
+    'playfair-display-400-normal.woff', 'playfair-display-700-normal.woff',
+    'playfair-display-400-italic.woff', 'playfair-display-700-italic.woff',
     'site.css', 'site.js', 'ep-favicon.svg', 'finalisation-v63.css', 'finition-prestations.css',
     'hero-a.webp', 'creation-societe.webp', 'creation-societe-v5.webp', 'visa-residence-flou.webp',
     'emirates-id-flou.webp', 'visa-familial.webp', 'assistance-bancaire.webp',

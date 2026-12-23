@@ -1,0 +1,9 @@
+/* Local font files: SIL Open Font License, see accompanying licenses. */
+@font-face{font-family:"Inter";src:url("inter-400-normal.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("inter-400-italic.woff") format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("inter-700-normal.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("inter-700-italic.woff") format("woff");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("playfair-display-400-normal.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("playfair-display-400-italic.woff") format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("playfair-display-700-normal.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("playfair-display-700-italic.woff") format("woff");font-weight:700;font-style:italic;font-display:swap}

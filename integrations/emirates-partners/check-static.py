@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify the isolated review copy without a browser."""
 import argparse
+import re
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -53,8 +54,14 @@ def run():
             check(target.is_file(),f'{rel}: missing {value}')
             if target in pages and u.fragment:
                 check(unquote(u.fragment) in pages[target].ids,f'{rel}: missing fragment {value}')
+    css=(root/'assets'/'ep-fonts.css').read_text()
+    fonts=re.findall(r'url\("([^"]+)"\)', css)
+    check(len(fonts)==8,'Expected eight local font faces')
+    for name in fonts:
+        path=root/'assets'/name
+        check(path.is_file() and path.read_bytes()[:4]==b'wOFF',f'Invalid font: {name}')
     check(not (root/'CNAME').exists(),'CNAME must not exist')
     check(not (root/'sitemap.xml').exists(),'Sitemap must not exist')
     if errors: raise SystemExit('\n'.join(errors))
-    print(f'PASS: 13 pages, {refs} internal references, headings, unique IDs, media alt, contact, safe links, noindex, inactive form and no production configuration.')
+    print(f'PASS: 13 pages, {refs} internal references, headings, unique IDs, media alt, eight local font faces, contact, safe links, noindex, inactive form and no production configuration.')
 if __name__=='__main__':run()

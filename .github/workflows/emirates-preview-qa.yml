@@ -1,0 +1,24 @@
+name: Emirates Partners — preview QA only
+on:
+  push:
+    branches: [finalisation-v63]
+permissions:
+  contents: read
+jobs:
+  preview-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static checks and simulated backend
+        run: |
+          python3 integrations/emirates-partners/prepare-preview.py "$RUNNER_TEMP/ep-preview"
+          python3 integrations/emirates-partners/check-static.py "$RUNNER_TEMP/ep-preview"
+          node --check assets/site.js
+          node integrations/emirates-partners/test.cjs
+      - name: Install browser for local-only checks
+        run: |
+          python3 -m pip install playwright==1.52.0
+          python3 -m playwright install --with-deps chromium
+      - name: Responsive and form simulation checks
+        run: python3 integrations/emirates-partners/check-preview.py "$RUNNER_TEMP/ep-preview"

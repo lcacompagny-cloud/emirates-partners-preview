@@ -38,6 +38,7 @@ def run():
                 check(response.status==200,tag+' status')
                 check(page.locator('h1').count()==1,tag+' h1')
                 check(page.locator('meta[name=robots]').get_attribute('content')=='noindex,nofollow',tag+' index')
+                check(page.evaluate('''async()=>{await document.fonts.ready;const fonts=await Promise.all([document.fonts.load('400 16px Inter'),document.fonts.load('700 16px Inter'),document.fonts.load('400 24px "Playfair Display"'),document.fonts.load('italic 400 24px "Playfair Display"')]);return fonts.every(f=>f.length>0&&f.every(x=>x.status==='loaded'))}'''),tag+' local fonts')
                 check(page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),tag+' overflow')
                 page.evaluate("""async()=>{for(const i of document.images){i.loading='eager';try{await i.decode()}catch(e){}}}""")
                 check(page.evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth>0)"),tag+' images')
