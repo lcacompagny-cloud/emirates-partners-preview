@@ -1,0 +1,33 @@
+name: Emirates Partners — approved Prestige A QA
+on:
+  push:
+    branches: [finalisation-prestige-a]
+permissions:
+  contents: read
+jobs:
+  preview-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verified baseline, static checks and simulated backend
+        run: |
+          python3 integrations/emirates-partners/prepare-preview.py "$RUNNER_TEMP/ep-preview"
+          python3 integrations/emirates-partners/check-static.py "$RUNNER_TEMP/ep-preview"
+          python3 integrations/emirates-partners/check-design.py "$RUNNER_TEMP/ep-preview"
+          node --check assets/site.js
+          node --check assets/accompagnement.js
+          node integrations/emirates-partners/test.cjs
+      - name: Install local browser
+        run: |
+          python3 -m pip install playwright==1.52.0
+          python3 -m playwright install --with-deps chromium
+      - name: Responsive and form simulation checks
+        run: python3 integrations/emirates-partners/check-preview.py "$RUNNER_TEMP/ep-preview"
+      - name: Visual comparison of original and corrected Prestige A
+        run: |
+          mkdir "$RUNNER_TEMP/ep-original"
+          git archive 39ee5aeb0e92602c156052d2b136607d8638ca93 projet-b assets index.html | tar -x -C "$RUNNER_TEMP/ep-original"
+          python3 integrations/emirates-partners/check-visual.py "$RUNNER_TEMP/ep-preview" "$RUNNER_TEMP/ep-original"
