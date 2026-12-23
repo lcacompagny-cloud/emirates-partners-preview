@@ -21,7 +21,9 @@ def run():
     base=f'http://127.0.0.1:{server.server_port}'
     failures=[]
     def check(condition,message):
-        if not condition: failures.append(message)
+        if not condition:
+            failures.append(message)
+            print("FAIL:",message,flush=True)
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.environ.get('EP_CHROMIUM_PATH'),args=['--no-sandbox'])
         for width in (320,390,768,1440):
@@ -51,6 +53,7 @@ def run():
         menu=page.locator('.menu-toggle')
         menu.click(); check(menu.get_attribute('aria-expanded')=='true','mobile menu opens')
         page.keyboard.press('Escape'); check(menu.get_attribute('aria-expanded')=='false','mobile menu closes')
+        page.set_default_timeout(5000)
         page.goto(base+'/demarrer-mon-projet/index.html?services=visa-residence')
         check(page.locator('input[value="visa-residence"]').is_checked(),'preselected service')
         page.locator('[data-next]').first.click(); check(page.locator('[data-stage="1"]').is_visible(),'required fields stop step')
