@@ -36,7 +36,7 @@ def run():
         check(any(t=='body' and 'theme-b' in a.get('class','').split() and 'theme-a' not in a.get('class','').split() for t,a in tags),f'{rel}: incorrect theme')
         for t,a in tags:
             for raw in re.findall(r"url\(([^)]+)\)",a.get('style','')):
-                target=(path.parent/unquote(urlsplit(raw.strip("'\" ")).path)).resolve()
+                target=((root/'assets' if '--tile-image:' in a.get('style','') else path.parent)/unquote(urlsplit(raw.strip("'\" ")).path)).resolve()
                 check(target.is_relative_to(root) and target.is_file(),f'{rel}: missing inline background {raw}')
 
         check(sum(t=='h1' for t,a in tags)==1, f'{rel}: H1')

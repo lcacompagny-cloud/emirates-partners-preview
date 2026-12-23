@@ -46,6 +46,10 @@ def main():
             raise SystemExit('Live form is configured: refusing to make a simulation-only preview.')
         # Move page paths one level up; assets now sit next to index.html.
         html = re.sub(r'(?:\.\./)+assets/', '../' * (len(rel.parts)-1) + 'assets/', html)
+        # CSS custom property URLs are resolved at the consuming stylesheet (assets/accompagnement.css),
+        # not the relocated HTML. Preserve these stylesheet-relative carousel backgrounds.
+        html = re.sub(r"(--tile-image:url\(['\"])(?:\.\./)*assets/", r"\1../assets/", html)
+
         html, count = re.subn(r'<div class="previewbar">.*?</div>',
             '<div class="previewbar">Version A — Prestige immersif · formulaire en simulation · visuels à titre illustratif</div>', html, count=1)
         if count != 1:
