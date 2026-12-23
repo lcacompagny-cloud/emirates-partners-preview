@@ -15,7 +15,7 @@ Ouvrir index.html dans le dossier produit, de préférence via un serveur local.
 - `python3 integrations/emirates-partners/check-static.py /chemin/nouveau-dossier` : 13 pages, 509 références locales, aucun lien local manquant, vérifications titres, ancres, images, contacts et garde-fous.
 - `node integrations/emirates-partners/test.cjs` : scénarios simulés serveur réussis, aucun courriel émis.
 - `node --check assets/site.js` : syntaxe valide.
-- `python3 integrations/emirates-partners/check-preview.py /chemin/nouveau-dossier` : recette navigateur à exécuter avec Playwright et Chromium disponibles (option EP_CHROMIUM_PATH). Non exécutée jusqu'au bout dans l'environnement du 23/12 : binaire Chromium absent. Le contrôle visuel responsive et les interactions restent à valider.
+- `python3 integrations/emirates-partners/check-preview.py /chemin/nouveau-dossier` : recette navigateur à exécuter avec Playwright et Chromium disponibles (option EP_CHROMIUM_PATH). Réussie le 23/12 via GitHub Actions, run 51278660661, commit 4466cc2 : 52 cas (13 pages × 320/390/768/1440 px), chargement des polices, images, absence de débordement horizontal, menu mobile, parcours formulaire et simulation sans POST. Un défaut JavaScript du sélecteur des étapes a été corrigé. Reste la validation visuelle humaine sur appareils réels, notamment la typographie.
 - Aucune garantie d'envoi réel tant que le déploiement Apps Script n'est pas raccordé.
 
 ## Conditions de mise en production (non remplies)
